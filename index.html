@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kabindra Karki portfolio</title>
+<meta name="claude:search" content="An animated personal portfolio site for a mobile developer, with a night-blue hero where an illustrated phone plays a podcast and a tablet shows a live restaurant floor in front of parallax mountains and twinkling stars. Visitors read an experience section with a summary of client iOS work and the capabilities behind it, filter animated project cards by iOS, Flutter, desktop, web or data, open each project and page through them, click a skill to see the projects that used it, and send a message through a contact form. Resembles a developer portfolio or personal homepage.">
+<meta name="description" content="Kabindra Karki builds Flutter apps for iOS and Android, native macOS tools in SwiftUI, and the web and data pieces around them.">
+<meta property="og:title" content="Kabindra Karki, mobile developer">
+<meta property="og:description" content="Flutter, SwiftUI, Next.js and Python projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="top">
+  <div class="prog" id="prog" aria-hidden="true"></div>
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="Kabindra Karki, home">KK</a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav" aria-label="Main">
+      <span class="pill" id="pill" aria-hidden="true"></span>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="cta">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="sky" aria-hidden="true">
+      <div class="stars" id="stars"></div>
+      <div class="glow"></div>
+    </div>
+
+    <div class="wrap hero-grid">
+      <div class="intro">
+        <p class="hi up" style="--d:0">Hi, I'm Kabindra Karki</p>
+        <h1 class="up" style="--d:1">I build mobile apps that feel at home on every screen.</h1>
+        <p class="lede up" style="--d:2">I started as an iOS developer, building iPhone and iPad apps in Swift. Today I ship Flutter apps for iOS and Android, Mac utilities in SwiftUI, and the web and data pieces behind them.</p>
+        <p class="doing up" style="--d:3" aria-label="I make iPhone and iPad apps, Flutter apps, macOS utilities, Next.js web apps and Python data pipelines">
+          <span aria-hidden="true">I make</span>
+          <span class="rot" aria-hidden="true"><span id="rot">iPhone and iPad apps</span><i class="caret"></i></span>
+        </p>
+        <div class="actions up" style="--d:4">
+          <a class="btn solid" href="#work">See my work <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn line" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="art" id="art">
+        <div class="layer l-tab" aria-hidden="true">
+          <div class="tablet">
+            <div class="tab-head"><b>Main floor</b><i><em class="live-dot"></em>Live</i></div>
+            <div class="tables" id="tables">
+              <i class="s">T1</i><i class="o">T2</i><i>T3</i><i class="s">T4</i>
+              <i>T5</i><i class="r">T6</i><i class="o">T7</i><i>T8</i>
+              <i class="s">T9</i><i>T10</i><i class="s">T11</i><i class="r">T12</i>
+            </div>
+            <div class="tab-foot"><span><i class="k s"></i>Seated</span><span><i class="k o"></i>Fired</span><span><i class="k r"></i>Ready</span></div>
+          </div>
+        </div>
+        <div class="layer l-phone">
+          <div class="phone">
+            <div class="screen">
+              <div class="notch" aria-hidden="true"></div>
+              <div class="cover" aria-hidden="true">
+                <div class="disc"><span></span><span></span><span></span></div>
+                <div class="eq">
+                  <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i>
+                </div>
+              </div>
+              <b class="ep" aria-hidden="true">Building for slow networks</b>
+              <small class="show" aria-hidden="true">The Mobile Hour</small>
+              <div class="seek" aria-hidden="true"><span id="seek"></span></div>
+              <div class="times" aria-hidden="true"><small id="t-now">18:42</small><small id="t-left">-24:10</small></div>
+              <div class="ctrl">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6v12l-8-6zM8 6v12"/></svg>
+                <button class="play" id="play" type="button" aria-label="Pause the demo player" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" class="i-pause" aria-hidden="true"><path d="M8 6h3v12H8zM13 6h3v12h-3z"/></svg>
+                  <svg viewBox="0 0 24 24" class="i-play" aria-hidden="true"><path d="M9 6v12l9-6z"/></svg>
+                </button>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12l8-6zM16 6v12"/></svg>
+              </div>
+            </div>
+          </div>
+          <p class="hint">Try the play button</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hills" aria-hidden="true">
+      <svg class="h1" data-depth=".25" viewBox="0 0 1440 240" preserveAspectRatio="none"><path d="M0 170 L120 100 L210 140 L330 40 L430 130 L520 90 L640 150 L760 30 L880 120 L980 80 L1100 140 L1230 50 L1340 120 L1440 90 V240 H0Z"/><path class="snow" d="M330 40 L300 66 L318 62 L332 72 L348 60 L362 68 Z M760 30 L726 60 L746 56 L762 66 L778 54 L796 62 Z M1230 50 L1200 76 L1220 72 L1234 80 L1248 70 L1262 78 Z"/></svg>
+      <svg class="h2" data-depth=".12" viewBox="0 0 1440 240" preserveAspectRatio="none"><path d="M0 200 L140 140 L260 175 L400 120 L540 180 L690 125 L840 185 L990 130 L1140 180 L1290 140 L1440 170 V240 H0Z"/></svg>
+      <svg class="h3" viewBox="0 0 1440 240" preserveAspectRatio="none"><path d="M0 225 L200 190 L380 215 L560 185 L760 220 L960 190 L1160 218 L1320 195 L1440 210 V240 H0Z"/></svg>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="Tools I use">
+    <ul class="track" id="track"></ul>
+  </div>
+
+  <section class="band exp" id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 id="exp-h">Experience</h2>
+        <p>Where I grew as an iOS developer, building native apps for iPhone and iPad.</p>
+      </div>
+      <div class="exp-grid">
+        <article class="job rv">
+          <div class="devices" aria-hidden="true">
+            <div class="ipad">
+              <div class="dash">
+                <div class="kpis"><i></i><i></i><i></i></div>
+                <div class="bars"><i style="--h:.45"></i><i style="--h:.7"></i><i style="--h:.55"></i><i style="--h:.9"></i><i style="--h:.65"></i><i style="--h:.8"></i><i style="--h:.5"></i></div>
+              </div>
+            </div>
+            <div class="iphone">
+              <div class="clip"><span class="pl"></span><span class="rec"></span></div>
+              <i></i><i></i>
+            </div>
+          </div>
+          <div class="job-body">
+            <div class="who">
+              <span class="mono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
+              <div><h3>Native iOS apps</h3><p class="role">iOS developer · iPhone and iPad</p></div>
+            </div>
+            <p>I built several native apps for iPhone and iPad in Swift, working across SwiftUI and UIKit. The largest is a video-first career platform: people record and edit short video profiles, find jobs and events, chat with employers and get AI feedback on their profile, while companies manage their teams from a dashboard.</p>
+            <ul class="tags">
+              <li>Swift</li><li>SwiftUI</li><li>UIKit</li><li>Combine</li><li>AVFoundation</li><li>Moya</li><li>CocoaPods</li><li>Sentry</li>
+            </ul>
+          </div>
+        </article>
+
+        <div class="can">
+          <h3 class="rv">What I build</h3>
+          <ul class="caps">
+            <li class="rv" style="--i:0">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>
+              <div><b>Video apps</b><span>Recording, in-feed playback and in-app editing with AVFoundation and a video editor SDK.</span></div>
+            </li>
+            <li class="rv" style="--i:1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
+              <div><b>Messaging and notifications</b><span>In-app chat with push notifications and deep links that open the right screen.</span></div>
+            </li>
+            <li class="rv" style="--i:2">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+              <div><b>AI features</b><span>Profile reviews, résumé drafts and a script coach for video intros on the OpenAI API.</span></div>
+            </li>
+            <li class="rv" style="--i:3">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></svg>
+              <div><b>Jobs, search and events</b><span>Filtered search, event sign-up and an Add to calendar handoff to Google Calendar or Teams.</span></div>
+            </li>
+            <li class="rv" style="--i:4">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14v-3M11 14V8M15 14v-5M8 21h8"/></svg>
+              <div><b>Dashboards for teams</b><span>Company views with metrics and user management, laid out for iPad as well as iPhone.</span></div>
+            </li>
+            <li class="rv" style="--i:5">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+              <div><b>Production basics</b><span>Google sign-in, crash reporting with Sentry and a clean networking layer with Moya and Combine.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 id="work-h">Selected work</h2>
+        <p>Apps and tools I've designed and built end to end. Hover a card to see it move, open it for the details.</p>
+      </div>
+      <div class="filters rv" role="group" aria-label="Filter projects" id="filters">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="ios" aria-pressed="false">iOS</button>
+        <button class="chip" data-f="flutter" aria-pressed="false">Flutter</button>
+        <button class="chip" data-f="desktop" aria-pressed="false">Desktop</button>
+        <button class="chip" data-f="web" aria-pressed="false">Web</button>
+        <button class="chip" data-f="data" aria-pressed="false">Data</button>
+        <button class="chip skill-chip" id="skill-chip" hidden aria-pressed="true"></button>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="head rv">
+        <h2 id="skills-h">What I work with</h2>
+        <p>Each tool, with the projects that use it. Click one to jump to those projects.</p>
+      </div>
+      <div class="skills" id="skill-list"></div>
+    </div>
+  </section>
+
+  <section class="band" id="about" aria-labelledby="about-h">
+    <div class="wrap about">
+      <div class="rv">
+        <h2 id="about-h">About me</h2>
+        <p>I'm a mobile developer from Nepal. I started as an iOS developer, building several iPhone and iPad apps in Swift with SwiftUI and UIKit.</p>
+        <p>Today most of my days go into Flutter, where I've built a podcast player with background audio and offline downloads, and a waiter app that runs a restaurant floor. When a project needs it, I step outside the app: Mac utilities in SwiftUI, a job search site in Next.js, or a Python pipeline that keeps stock market data clean.</p>
+        <ol class="path" aria-label="How my work has grown">
+          <li><b>iOS</b><span>Swift, SwiftUI, UIKit</span></li>
+          <li><b>Flutter</b><span>iOS and Android from one codebase</span></li>
+          <li><b>Around the app</b><span>macOS, Next.js, Python, Supabase</span></li>
+        </ol>
+        <div class="now">
+          <span class="pulse" aria-hidden="true"></span>
+          <p><b>Lately</b> Offline episode downloads and a new full-screen player for VocaLume.</p>
+        </div>
+      </div>
+      <ul class="ways">
+        <li class="rv" style="--i:0">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/></svg>
+          <div><h3>Honest about status</h3>
+          <p>My READMEs say what isn't built yet. Order Up's lists the features still waiting on a missing API, by name.</p></div>
+        </li>
+        <li class="rv" style="--i:1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <div><h3>Safe by default</h3>
+          <p>MacCare only ever moves files to the Trash. VocaLume keeps its AI key on the server, never in the app binary.</p></div>
+        </li>
+        <li class="rv" style="--i:2">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+          <div><h3>One job per piece</h3>
+          <p>nepse-data gets trustworthy market data into a database and nothing else. Analysis lives in the projects that use it.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 80 L180 40 L320 75 L500 20 L660 70 L820 30 L1000 80 L1180 35 L1320 70 L1440 50 L1440 120Z"/></svg>
+    <div class="stars" id="stars2" aria-hidden="true"></div>
+    <div class="wrap contact-grid">
+      <div class="rv">
+        <h2 id="contact-h">Let's build something</h2>
+        <p>Open to iOS and Flutter roles and freelance app work. Tell me what you're making and I'll reply by email.</p>
+        <div class="mail">
+          <a id="email" href="mailto:kabindra.2k15@gmail.com">kabindra.2k15@gmail.com</a>
+          <button class="btn solid" id="copy" type="button">
+            <span class="c-txt">Copy</span>
+            <svg class="c-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+          </button>
+        </div>
+        <a class="gh" href="https://github.com/kabindraa17">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+          <span>github.com/kabindraa17</span>
+          <span class="arr" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <form class="form rv" id="cform" novalidate style="--i:1" aria-labelledby="form-h">
+        <h3 id="form-h">Send me a message</h3>
+        <div class="row2">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+            <small class="err" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <label for="f-email">Your email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
+            <small class="err" aria-live="polite"></small>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" rows="5" maxlength="5000" required placeholder="A line or two about your project or role"></textarea>
+          <small class="err" aria-live="polite"></small>
+        </div>
+        <input class="hp" id="f-hp" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn solid send" id="send" type="submit">
+          <span class="s-txt">Send message <span class="arr" aria-hidden="true">→</span></span>
+          <span class="spin" aria-hidden="true"></span>
+          <svg class="s-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+        </button>
+        <p class="fstat" id="fstat" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap bar">
+    <p>© <span id="year">2026</span> Kabindra Karki</p>
+    <a href="mailto:kabindra.2k15@gmail.com">kabindra.2k15@gmail.com</a>
+  </div>
+</footer>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="detail" aria-labelledby="d-name">
+  <div class="d-body" id="d-body"></div>
+  <div class="d-nav">
+    <button type="button" class="d-btn" id="prev" aria-label="Previous project">←</button>
+    <span id="d-pos"></span>
+    <button type="button" class="d-btn" id="next" aria-label="Next project">→</button>
+  </div>
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
