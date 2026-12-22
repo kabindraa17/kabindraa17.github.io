@@ -661,7 +661,7 @@
     send.classList.add('busy');
     send.disabled = true;
     const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 15000);
+    const timer = setTimeout(() => ctrl.abort(), 30000);
     try {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
@@ -685,8 +685,13 @@
       setTimeout(() => send.classList.remove('sent'), 2600);
       status('ok', `Thanks, ${who}. Your message is on its way, and I’ll reply by email.`);
       say('Message sent');
-    } catch {
-      status('no', 'The message couldn’t be sent from here.', true);
+    } catch (err) {
+      if (err.name === 'AbortError') {
+        // Slow replies from the mail service often still deliver, so don't call it a failure.
+        status('no', 'Sending is taking longer than usual, so your message may still arrive. To be safe,', true);
+      } else {
+        status('no', 'The message couldn’t be sent from here.', true);
+      }
     } finally {
       clearTimeout(timer);
       send.classList.remove('busy');
