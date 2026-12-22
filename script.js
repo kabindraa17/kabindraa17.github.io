@@ -638,13 +638,13 @@
     const body = `${fields.message.value.trim()}\n\n${fields.name.value.trim()}\n${fields.email.value.trim()}`;
     return `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
-  const status = (kind, text, withLink) => {
+  const status = (kind, text, withLink, linkText = 'Open it in your mail app instead') => {
     fstat.className = `fstat ${kind}`;
     fstat.textContent = text;
     if (withLink) {
       const a = document.createElement('a');
       a.href = mailto();
-      a.textContent = 'Open it in your mail app instead';
+      a.textContent = linkText;
       fstat.append(' ', a, ` or write to ${MAIL}.`);
     }
   };
@@ -688,7 +688,7 @@
     } catch (err) {
       if (err.name === 'AbortError') {
         // Slow replies from the mail service often still deliver, so don't call it a failure.
-        status('no', 'Sending is taking longer than usual, so your message may still arrive. To be safe,', true);
+        status('no', 'Sending is taking longer than usual, so your message may still arrive. To be safe,', true, 'send it from your mail app');
       } else {
         status('no', 'The message couldn’t be sent from here.', true);
       }
