@@ -3,13 +3,15 @@
 
 export const SKILLS = [
   {
-    group: 'Flutter',
+    group: 'Flutter and Android',
     icon: '<path d="M14 3L5 12l3 3L20 3z"/><path d="M14 12l-6 6 3 3h6l-6-6"/>',
     items: [
       ['Flutter and Dart', ['zum', 'vocalume', 'orderup']],
       ['BLoC, Riverpod and get_it', ['zum', 'vocalume', 'orderup']],
       ['Google Maps and geofencing', ['zum']],
       ['Bluetooth (BLE) and QR scanning', ['zum']],
+      ['Kotlin and platform channels', ['zum']],
+      ['Android notifications and Wear OS', ['zum']],
       ['Background audio', ['vocalume']],
       ['Drift, Freezed and code generation', ['vocalume', 'orderup']]
     ]

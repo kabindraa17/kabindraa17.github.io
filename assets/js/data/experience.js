@@ -24,6 +24,11 @@ export const CAPABILITIES = [
     icon: '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14v-3M11 14V8M15 14v-5M8 21h8"/>'
   },
   {
+    title: 'Native Android in Kotlin',
+    text: 'Lock-screen ride controls that work without opening the app, Wear OS and smartwatch updates, and Play Store releases.',
+    icon: '<rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 3l-1-2M15 3l1-2M9 8h.01M15 8h.01"/>'
+  },
+  {
     title: 'Video apps',
     text: 'Recording, in-feed playback and in-app editing with AVFoundation and a video editor SDK.',
     icon: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>'

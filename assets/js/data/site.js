@@ -10,6 +10,7 @@ export const CONTACT = {
 export const ROLES = [
   'iPhone and iPad apps',
   'Flutter apps',
+  'native Android features',
   'ride and fleet apps',
   'payment flows',
   'macOS utilities',
@@ -18,7 +19,7 @@ export const ROLES = [
 
 // The scrolling strip under the hero.
 export const TOOLS = [
-  'Swift', 'SwiftUI', 'UIKit', 'Flutter', 'Dart', 'BLoC', 'Riverpod',
+  'Swift', 'SwiftUI', 'UIKit', 'Kotlin', 'Android', 'Wear OS', 'Flutter', 'Dart', 'BLoC', 'Riverpod',
   'Google Maps', 'Firebase', 'eSewa', 'Fonepay', 'Khalti', 'Stripe',
   'Supabase', 'Next.js', 'TypeScript', 'Python', 'PostgreSQL'
 ];

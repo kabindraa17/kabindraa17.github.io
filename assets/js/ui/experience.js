@@ -4,7 +4,7 @@ import { $, esc } from '../utils.js';
 
 export function initExperience() {
   $('caps').innerHTML = CAPABILITIES.map((c, i) => `
-    <li class="rv" style="--i:${i % 4}">
+    <li class="rv" style="--i:${i % 3}">
       <svg viewBox="0 0 24 24" aria-hidden="true">${c.icon}</svg>
       <div><b>${esc(c.title)}</b><span>${esc(c.text)}</span></div>
     </li>`).join('');
