@@ -1,0 +1,42 @@
+/* Keyframes, and everything turned off for reduced motion. */
+
+/* Keyframes */
+@keyframes vid { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes flip { 0%, 55% { transform: none; opacity: 1 } 70% { transform: translateY(-14px) rotate(-6deg); opacity: 0 } 71% { transform: translateY(10px); opacity: 0 } 100% { transform: none; opacity: 1 } }
+@keyframes rows { 0%, 20% { transform: none } 45%, 70% { transform: translateY(-46px) } 100% { transform: none } }
+@keyframes shake { 25% { translate: -4px 0 } 75% { translate: 4px 0 } }
+@keyframes grow { 0%, 100% { transform: scaleY(1) } 50% { transform: scaleY(.6) } }
+@keyframes bob { 0%, 60%, 100% { transform: none } 30% { transform: translateY(-6px) } }
+@keyframes flash { 0% { box-shadow: 0 0 0 0 rgba(255,90,115,.7) } 100% { box-shadow: 0 0 0 18px rgba(255,90,115,0) } }
+@keyframes route { 0% { stroke-dashoffset: 340 } 70%, 100% { stroke-dashoffset: 0 } }
+@keyframes ride { 0% { offset-distance: 0% } 70%, 100% { offset-distance: 100% } }
+@keyframes up { from { opacity: 0; transform: translateY(18px) } }
+@keyframes in-left { from { opacity: 0; translate: -40px 30px } }
+@keyframes in-up { from { opacity: 0; translate: 0 60px } }
+@keyframes float { 50% { transform: translateY(-12px) } }
+@keyframes twinkle { 50% { opacity: .15 } }
+@keyframes blink { 50% { opacity: 0 } }
+@keyframes spin { to { transform: rotate(360deg) } }
+@keyframes eq { 0%, 100% { transform: scaleY(.25) } 50% { transform: scaleY(1) } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255,90,115,.7) } 100% { box-shadow: 0 0 0 10px rgba(255,90,115,0) } }
+@keyframes marquee { to { transform: translateX(-50%) } }
+@keyframes pop { 0% { transform: scale(.8) } 60% { transform: scale(1.06) } }
+@keyframes card-in { from { opacity: 0; transform: translateY(18px) scale(.97) } }
+@keyframes seat { 0% { background: rgba(255,255,255,.14) } 25% { background: #fff } 50% { background: #ff8fa3 } 75% { background: rgba(255,255,255,.5) } }
+@keyframes clean { 0%, 30% { width: 22% } 60%, 85% { width: 3% } 100% { width: 22% } }
+@keyframes ring { from { transform: scale(.4); opacity: 1 } to { transform: scale(2.2); opacity: 0 } }
+@keyframes strike { 0%, 10% { transform: scaleX(0) } 40%, 100% { transform: scaleX(1) } }
+@keyframes write { 0%, 35% { background-size: 0 100%, auto } 75%, 100% { background-size: 100% 100%, auto } }
+@keyframes draw { 0% { stroke-dashoffset: 400 } 60%, 100% { stroke-dashoffset: 0 } }
+@keyframes check { to { stroke-dashoffset: 0 } }
+@keyframes dlg-in { from { opacity: 0; transform: translateY(24px) scale(.96) } }
+@keyframes fade { from { opacity: 0; transform: translateX(var(--dx, 0px)) } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  .js .rv { opacity: 1; translate: 0 0 }
+  .card { transform: none !important }
+  .track { flex-wrap: wrap; width: auto; padding-inline: 16px }
+  .ticker { mask-image: none; -webkit-mask-image: none }
+}

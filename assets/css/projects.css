@@ -1,0 +1,189 @@
+/* Project filters, cards, their small drawings, and the details dialog. */
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 26px }
+.chip {
+  min-height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer;
+  font: 500 15px var(--text); color: var(--ink);
+  background: transparent; border: 1.5px solid var(--line);
+  transition: background .25s, color .25s, border-color .25s, transform .2s var(--ease);
+}
+.chip:hover { border-color: var(--muted); transform: translateY(-1px) }
+.chip[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+.skill-chip[aria-pressed=true] { background: var(--red-solid); border-color: var(--red-solid); color: #fff; animation: pop .35s var(--ease) }
+.count { margin-left: auto; color: var(--muted); font-size: 14px }
+
+/* Project cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 22px }
+.card {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+  overflow: hidden;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+  transition: transform .4s var(--ease), box-shadow .3s, border-color .3s;
+}
+.card:hover { --ty: -6px; box-shadow: 0 26px 50px -26px rgba(8,42,107,.55); border-color: transparent }
+.card.tilting { transition: transform .08s linear, box-shadow .3s, border-color .3s }
+.card[hidden] { display: none }
+.card.enter { animation: card-in .5s var(--ease) both; animation-delay: calc(var(--n) * 60ms) }
+.glare {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.28), transparent 45%);
+  transition: opacity .3s;
+}
+.card:hover .glare { opacity: 1 }
+
+.tile {
+  height: 180px; position: relative; overflow: hidden;
+  background: var(--c); color: #fff;
+  --run: paused;
+}
+.card:hover .tile, .card:focus-within .tile, .tile.live { --run: running }
+.tile::before {
+  content: ""; position: absolute; right: -50px; top: -70px;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  transition: transform .6s var(--ease);
+}
+.card:hover .tile::before { transform: scale(1.25) }
+.tile > svg.ic {
+  position: absolute; left: 20px; bottom: 16px; width: 30px; height: 30px;
+  fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.tile .kind {
+  position: absolute; right: 16px; bottom: 16px;
+  font-size: 13px; font-weight: 600; background: rgba(0,0,0,.24); padding: 4px 12px; border-radius: 999px;
+}
+.mini { position: absolute; left: 22px; right: 22px; top: 22px; bottom: 60px }
+
+/* mini: audio */
+.m-eq { display: flex; align-items: end; gap: 4px }
+.m-eq i {
+  flex: 1; height: 100%; border-radius: 3px; background: rgba(255,255,255,.8);
+  transform-origin: bottom; transform: scaleY(var(--h));
+  animation: eq 1s ease-in-out infinite; animation-delay: calc(var(--i) * -.11s);
+  animation-play-state: var(--run);
+}
+/* mini: tables */
+.m-tab { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-content: center }
+.m-tab i {
+  height: 30px; border-radius: 8px; background: rgba(255,255,255,.14);
+  animation: seat 4s steps(1) infinite; animation-delay: calc(var(--i) * -.7s);
+  animation-play-state: var(--run);
+}
+/* mini: disk */
+.m-disk { display: grid; align-content: center; gap: 10px }
+.m-disk .barx { display: flex; height: 26px; border-radius: 8px; overflow: hidden; background: rgba(255,255,255,.12) }
+.m-disk .barx span { height: 100% }
+.m-disk .a { width: 34%; background: rgba(255,255,255,.9) }
+.m-disk .b { width: 22%; background: rgba(255,255,255,.6) }
+.m-disk .c { width: 16%; background: rgba(255,255,255,.38) }
+.m-disk .j { width: 22%; background: #ff8fa3; animation: clean 3.2s var(--ease) infinite; animation-play-state: var(--run) }
+.m-disk .lbl { display: flex; justify-content: space-between; font-size: 13px; opacity: .85 }
+/* mini: map */
+.m-map svg { width: 100%; height: 100% }
+.m-map .dots { fill: rgba(255,255,255,.32) }
+.m-map .pin { fill: #fff }
+.m-map .ring { fill: none; stroke: #fff; stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: ring 2s ease-out infinite; animation-play-state: var(--run) }
+/* mini: text */
+.m-txt { display: grid; align-content: center; gap: 9px }
+.m-txt i { display: block; height: 9px; border-radius: 5px; background: rgba(255,255,255,.4) }
+.m-txt .old { background: rgba(255,255,255,.2); position: relative }
+.m-txt .old::after { content: ""; position: absolute; left: 0; top: 50%; height: 2px; width: 100%; background: #ffb3c0; transform-origin: left; animation: strike 3s var(--ease) -1.5s infinite; animation-play-state: var(--run) }
+.m-txt .new { background: linear-gradient(90deg, #fff 0 100%) no-repeat 0 0 / 0 100%, rgba(255,255,255,.2); animation: write 3s var(--ease) -2.4s infinite; animation-play-state: var(--run) }
+/* mini: chart */
+.m-chart svg { width: 100%; height: 100%; overflow: visible }
+.m-chart .wick { stroke: rgba(255,255,255,.6); stroke-width: 1.4 }
+.m-chart .cu { fill: #fff }
+.m-chart .cd { fill: #ff8fa3 }
+.m-chart .trend { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 400; stroke-dashoffset: 0; animation: draw 3s var(--ease) -1.9s infinite; animation-play-state: var(--run) }
+
+.card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1 }
+.card h3 { margin-bottom: 8px; font-size: 21px }
+.card h3 button { all: unset; cursor: pointer; font: inherit }
+.card h3 button::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: 22px }
+.card h3 button:focus-visible::after { outline: 3px solid var(--red); outline-offset: -3px }
+.card p { color: var(--muted); font-size: 15.5px }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: auto 0 0 }
+.tags li { font-size: 13px; padding: 3px 10px; border-radius: 6px; background: var(--alt); color: var(--ink) }
+.more { margin-top: 18px; font-weight: 600; font-size: 15px; color: var(--red); display: inline-flex; gap: 6px }
+.more i { font-style: normal; transition: transform .25s var(--ease) }
+.card:hover .more i { transform: translateX(5px) }
+
+/* mini: video feed */
+.m-vid { display: flex; align-items: center; justify-content: center; gap: 10px }
+.m-vid i { height: 78%; aspect-ratio: 9 / 16; border-radius: 10px; background: rgba(255,255,255,.18); position: relative; overflow: hidden; transition: transform .5s var(--ease) }
+.m-vid i.main { height: 100%; background: rgba(255,255,255,.28); display: grid; place-items: center }
+.m-vid svg { width: 34%; fill: #fff }
+.m-vid b { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: #fff; transform-origin: left; animation: vid 4s linear -1.4s infinite; animation-play-state: var(--run) }
+.card:hover .m-vid i:first-child { transform: translateX(-6px) rotate(-4deg) }
+.card:hover .m-vid i:last-child { transform: translateX(6px) rotate(4deg) }
+/* mini: on this day */
+.m-day { display: grid; place-items: center }
+.m-day > * { grid-area: 1 / 1 }
+.m-day i { width: 96px; height: 100%; border-radius: 10px; background: rgba(255,240,215,.35) }
+.m-day i:first-child { transform: rotate(-9deg) translateX(-26px) }
+.m-day i:nth-child(2) { transform: rotate(7deg) translateX(24px) }
+.m-day .page {
+  width: 100px; height: 100%; border-radius: 10px; padding: 8px 12px;
+  background: #fbf1df; color: #6b3f16; display: grid; align-content: start; gap: 4px;
+  box-shadow: 0 10px 20px -10px rgba(0,0,0,.5);
+  animation: flip 3.2s var(--ease) infinite; animation-play-state: var(--run);
+}
+.m-day small { font-size: 13px; font-weight: 600 }
+.m-day .page b { font: 700 30px/1 var(--display) }
+.m-day .page span { height: 5px; border-radius: 3px; background: rgba(107,63,22,.25) }
+/* mini: clipboard list */
+.m-clip { overflow: hidden; border-radius: 12px; background: rgba(255,255,255,.08); padding: 0 10px }
+.m-clip .rows { display: grid; gap: 7px; padding-top: 8px; animation: rows 4s var(--ease) infinite; animation-play-state: var(--run) }
+.m-clip i { height: 16px; border-radius: 5px; background: rgba(255,255,255,.3); position: relative }
+.m-clip i:nth-child(odd) { width: 86% }
+.m-clip i.pin { background: rgba(255,255,255,.55) }
+.m-clip i.pin::after { content: ""; position: absolute; right: -14px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: #ff8fa3 }
+.m-clip i.img { height: 30px; width: 40%; background: linear-gradient(135deg, rgba(255,255,255,.55), rgba(255,255,255,.2)) }
+
+/* mini: shop grid */
+.m-shop { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: center }
+.m-shop i { display: grid; gap: 5px; padding: 7px; border-radius: 10px; background: rgba(255,255,255,.14); animation: bob 2.4s var(--ease) infinite; animation-delay: calc(var(--i) * .3s); animation-play-state: var(--run) }
+.m-shop em { display: block; aspect-ratio: 1; border-radius: 6px; background: rgba(255,255,255,.55) }
+.m-shop span { height: 5px; border-radius: 3px; background: rgba(255,255,255,.4) }
+.m-shop span:last-child { width: 50%; background: #fff }
+.m-shop .bag { position: absolute; right: -6px; top: -8px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--text); background: #ff5a73; color: #fff; animation: pop 2.4s var(--ease) infinite; animation-play-state: var(--run) }
+
+/* Project dialog */
+dialog {
+  width: min(660px, calc(100% - 32px)); max-height: calc(100% - 48px);
+  padding: 0; border: 0; border-radius: 26px;
+  background: var(--card); color: var(--ink);
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.55);
+}
+dialog[open] { animation: dlg-in .4s var(--ease) }
+dialog::backdrop { background: rgba(6,16,44,.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px) }
+dialog .tile { height: 190px }
+.d-body.swap { animation: fade .35s var(--ease) }
+.d-body .inner { padding: 24px 26px 8px }
+.d-body h3 { font-size: clamp(26px, 4vw, 34px); margin-bottom: 6px }
+.d-body .status { font-size: 14px; color: var(--muted); margin-bottom: 16px }
+.d-body ul.points { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 10px }
+.d-body ul.points li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; animation: up .45s var(--ease) both; animation-delay: calc(var(--i) * 60ms + 120ms) }
+.d-body ul.points li::before { content: ""; width: 8px; height: 8px; margin: 9px 0 0 6px; border-radius: 50%; background: var(--red) }
+.d-body h4 { font: 600 15px var(--text); margin: 0 0 10px }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px }
+.links .btn { min-height: 44px; font-size: 15px }
+.d-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 26px 22px; color: var(--muted); font-size: 14px;
+}
+.d-btn {
+  width: 48px; height: 48px; border-radius: 50%; cursor: pointer;
+  border: 1.5px solid var(--line); background: transparent; color: var(--ink); font-size: 20px;
+  transition: background .2s, transform .2s var(--ease);
+}
+.d-btn:hover { background: var(--alt); transform: scale(1.06) }
+.close {
+  position: absolute; top: 12px; right: 12px; z-index: 5; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(0,0,0,.3); color: #fff; font-size: 26px; line-height: 1;
+  transition: background .2s, transform .3s var(--ease);
+}
+.close:hover { background: rgba(0,0,0,.5); transform: rotate(90deg) }

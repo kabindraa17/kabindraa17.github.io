@@ -1,0 +1,60 @@
+/* Skills grid and About section. */
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
+@media (min-width: 1100px) { .skills { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+@media (max-width: 620px) { .skills { grid-template-columns: minmax(0, 1fr) } }
+.group { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 14px 12px }
+.group h3 { margin: 0 8px 12px; display: flex; align-items: center; gap: 10px }
+.group h3 svg { width: 26px; height: 26px; fill: none; stroke: var(--red); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.sk {
+  all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 6px; width: 100%;
+  padding: 12px 10px; border-radius: 12px; border-top: 1px solid var(--line);
+  transition: background .2s;
+}
+.sk:hover { background: var(--alt) }
+.sk:focus-visible { outline: 3px solid var(--red); outline-offset: -3px }
+.sk b { font-weight: 600; display: flex; justify-content: space-between; gap: 8px }
+.sk b::after { content: "→"; color: var(--red); opacity: 0; transform: translateX(-6px); transition: .25s var(--ease) }
+.sk:hover b::after, .sk:focus-visible b::after { opacity: 1; transform: none }
+.uses { display: flex; flex-wrap: wrap; gap: 6px }
+.uses span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted) }
+.uses span::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c) }
+
+/* About */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 80px); align-items: start }
+.about h2 { margin-bottom: 20px }
+.about > div p { font-size: 17.5px; max-width: 60ch }
+.now {
+  display: flex; align-items: center; gap: 14px; margin-top: 8px;
+  padding: 14px 18px; border-radius: 16px; border: 1px dashed var(--line);
+}
+.now p { margin: 0; font-size: 15.5px !important; color: var(--muted) }
+.now b { color: var(--ink); margin-right: 6px }
+.pulse { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--red-solid); animation: ping 1.8s ease-out infinite }
+.ways { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px }
+.ways li {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; align-items: start;
+  padding: 20px 22px; border-radius: 20px; background: var(--alt);
+  transition: transform .3s var(--ease);
+}
+.ways li:hover { transform: translateX(6px) }
+.ways svg { width: 48px; height: 48px; padding: 11px; border-radius: 14px; background: var(--red-solid); fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.ways h3 { margin-bottom: 6px; font-size: 18px }
+.ways p { margin: 0; color: var(--muted) }
+@media (max-width: 860px) { .about { grid-template-columns: minmax(0, 1fr) } }
+
+/* About: path from iOS to Flutter */
+.path { list-style: none; padding: 0; margin: 22px 0 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; counter-reset: none }
+.path li { position: relative; padding: 14px 16px; border-radius: 16px; background: var(--alt); display: grid; gap: 2px }
+.path li:not(:last-child)::after {
+  content: "→"; position: absolute; right: -14px; top: 50%; translate: 0 -50%; z-index: 1;
+  width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--red-solid); color: #fff; font-size: 12px;
+}
+.path b { font: 700 17px var(--display) }
+.path span { font-size: 14px; color: var(--muted); line-height: 1.4 }
+@media (max-width: 520px) {
+  .path { grid-template-columns: minmax(0, 1fr) }
+  .path li:not(:last-child)::after { content: "↓"; right: auto; left: 18px; top: auto; bottom: -14px; translate: 0 0 }
+}

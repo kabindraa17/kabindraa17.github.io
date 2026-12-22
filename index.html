@@ -4,14 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kabindra Karki portfolio</title>
-<meta name="claude:search" content="An animated personal portfolio site for a mobile developer, with a night-blue hero where an illustrated phone plays a podcast and a tablet shows a live restaurant floor in front of parallax mountains and twinkling stars. Visitors read an experience section with a summary of client iOS work and the capabilities behind it, filter animated project cards by iOS, Flutter, desktop, web or data, open each project and page through them, click a skill to see the projects that used it, and send a message through a contact form. Resembles a developer portfolio or personal homepage.">
+<meta name="claude:search" content="An animated personal portfolio site for a mobile developer, with a night-blue hero where an illustrated phone plays a podcast and a tablet shows a live restaurant floor in front of parallax mountains and twinkling stars. Visitors read an experience section covering a bike-sharing platform, native iOS work, the kinds of apps built and the payment gateways integrated, filter animated project cards by iOS, Flutter, desktop, web or data, open each project and page through them, click a skill to see the projects that used it, and send a message through a contact form. Resembles a developer portfolio or personal homepage.">
 <meta name="description" content="Kabindra Karki builds Flutter apps for iOS and Android, native macOS tools in SwiftUI, and the web and data pieces around them.">
 <meta property="og:title" content="Kabindra Karki, mobile developer">
 <meta property="og:description" content="Flutter, SwiftUI, Next.js and Python projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/header.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/experience.css">
+<link rel="stylesheet" href="assets/css/projects.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<link rel="stylesheet" href="assets/css/contact.css">
+<link rel="stylesheet" href="assets/css/motion.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -46,8 +54,8 @@
       <div class="intro">
         <p class="hi up" style="--d:0">Hi, I'm Kabindra Karki</p>
         <h1 class="up" style="--d:1">I build mobile apps that feel at home on every screen.</h1>
-        <p class="lede up" style="--d:2">I started as an iOS developer, building iPhone and iPad apps in Swift. Today I ship Flutter apps for iOS and Android, Mac utilities in SwiftUI, and the web and data pieces behind them.</p>
-        <p class="doing up" style="--d:3" aria-label="I make iPhone and iPad apps, Flutter apps, macOS utilities, Next.js web apps and Python data pipelines">
+        <p class="lede up" style="--d:2">I started as an iOS developer, building iPhone and iPad apps in Swift. Today I build Flutter apps for iOS and Android, from a bike-sharing platform with payments to the staff apps that run it.</p>
+        <p class="doing up" style="--d:3" aria-label="I make iPhone and iPad apps, Flutter apps, ride and fleet apps, payment flows, macOS utilities and Next.js web apps">
           <span aria-hidden="true">I make</span>
           <span class="rot" aria-hidden="true"><span id="rot">iPhone and iPad apps</span><i class="caret"></i></span>
         </p>
@@ -113,10 +121,68 @@
     <div class="wrap">
       <div class="head rv">
         <h2 id="exp-h">Experience</h2>
-        <p>Where I grew as an iOS developer, building native apps for iPhone and iPad.</p>
+        <p>Apps people rely on every day: rides, payments and the tools the team behind them uses.</p>
       </div>
-      <div class="exp-grid">
-        <article class="job rv">
+
+      <div class="jobs">
+        <article class="job rv" id="job-zum">
+          <div class="zum-art" aria-hidden="true">
+            <svg class="zmap" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice">
+              <rect class="park" x="250" y="150" width="90" height="60" rx="14"/>
+              <g class="roads">
+                <path d="M-10 170 C80 150, 150 190, 410 120"/>
+                <path d="M120 -10 C110 80, 150 150, 140 240"/>
+                <path class="minor" d="M-10 60 C100 70, 220 40, 410 60"/>
+                <path class="minor" d="M250 -10 C260 80, 230 150, 260 240"/>
+              </g>
+              <path class="fence" d="M40 40 L240 30 L280 150 L130 205 L28 150Z"/>
+              <path class="route" d="M70 160 C110 120, 130 140, 160 100 S 220 60, 240 74"/>
+              <circle class="halo" cx="200" cy="140" r="10"/>
+              <circle class="bike" cx="200" cy="140" r="7"/>
+              <circle class="bike" cx="90" cy="70" r="7"/>
+              <circle class="halo" cx="300" cy="100" r="10" style="animation-delay:-1.1s"/>
+              <circle class="bike" cx="300" cy="100" r="7"/>
+              <circle class="rider" cx="0" cy="0" r="8"/>
+            </svg>
+            <div class="zphone">
+              <div class="ztime"><small>Ride time</small><b>12:48</b></div>
+              <div class="zqr"><svg viewBox="0 0 21 21"><path d="M0 0h7v7H0zM2 2v3h3V2zM14 0h7v7h-7zM16 2v3h3V2zM0 14h7v7H0zM2 16v3h3v-3zM9 0h2v2H9zM9 4h3v3H9zM14 9h2v2h-2zM9 9h3v3H9zM18 9h3v2h-3zM9 14h2v3H9zM12 16h3v2h-3zM16 13h2v3h-2zM18 18h3v3h-3zM14 19h2v2h-2zM0 9h2v3H0zM4 9h3v2H4z"/></svg></div>
+              <span class="zbtn">Unlock</span>
+            </div>
+          </div>
+          <div class="job-body">
+            <div class="who">
+              <span class="mono" style="--mono:linear-gradient(135deg,#4caf50,#1c1c1a)" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M10 9l-1-3H7M15 9l1-3h2"/></svg></span>
+              <div><h3>ZumRides <span class="now-tag">Now</span></h3><p class="role">Flutter developer · bike-sharing platform</p></div>
+            </div>
+            <p>I build the apps behind a bike-sharing service in Nepal: the rider app people use to find, unlock and pay for a bike, and the staff app the operations team uses to run the fleet.</p>
+            <div class="apps">
+              <div>
+                <h4>Rider app</h4>
+                <ul>
+                  <li>QR and Bluetooth unlock</li>
+                  <li>Live rides inside geofenced zones</li>
+                  <li>Lock-screen ride status and SOS</li>
+                  <li>Wallet top-ups, bill payments and family accounts</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Staff app</h4>
+                <ul>
+                  <li>Job sheets with QR check-in</li>
+                  <li>Support chat with riders</li>
+                  <li>Fleet view with live telemetry</li>
+                  <li>Remote lock controls, staff and admin roles</li>
+                </ul>
+              </div>
+            </div>
+            <ul class="tags">
+              <li>Flutter</li><li>BLoC</li><li>get_it</li><li>Google Maps</li><li>Bluetooth LE</li><li>WebSockets</li><li>Firebase</li><li>Shorebird</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job rv" id="job-ios" style="--i:1">
           <div class="devices" aria-hidden="true">
             <div class="ipad">
               <div class="dash">
@@ -134,42 +200,45 @@
               <span class="mono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
               <div><h3>Native iOS apps</h3><p class="role">iOS developer · iPhone and iPad</p></div>
             </div>
-            <p>I built several native apps for iPhone and iPad in Swift, working across SwiftUI and UIKit. The largest is a video-first career platform: people record and edit short video profiles, find jobs and events, chat with employers and get AI feedback on their profile, while companies manage their teams from a dashboard.</p>
+            <p>Before Flutter, I built several native apps for iPhone and iPad in Swift. The largest is a video-first career platform for people looking for work and the companies hiring them.</p>
+            <div class="apps">
+              <div>
+                <h4>Career platform</h4>
+                <ul>
+                  <li>Video profiles with in-app editing</li>
+                  <li>Jobs, events and chat with employers</li>
+                  <li>AI profile review and script coach</li>
+                  <li>Company dashboards on iPad</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Across the apps</h4>
+                <ul>
+                  <li>SwiftUI and UIKit side by side</li>
+                  <li>Networking with Combine and Moya</li>
+                  <li>Push, deep links and Google sign-in</li>
+                  <li>Crash reporting with Sentry</li>
+                </ul>
+              </div>
+            </div>
             <ul class="tags">
               <li>Swift</li><li>SwiftUI</li><li>UIKit</li><li>Combine</li><li>AVFoundation</li><li>Moya</li><li>CocoaPods</li><li>Sentry</li>
             </ul>
           </div>
         </article>
+      </div>
 
-        <div class="can">
-          <h3 class="rv">What I build</h3>
-          <ul class="caps">
-            <li class="rv" style="--i:0">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>
-              <div><b>Video apps</b><span>Recording, in-feed playback and in-app editing with AVFoundation and a video editor SDK.</span></div>
-            </li>
-            <li class="rv" style="--i:1">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>
-              <div><b>Messaging and notifications</b><span>In-app chat with push notifications and deep links that open the right screen.</span></div>
-            </li>
-            <li class="rv" style="--i:2">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
-              <div><b>AI features</b><span>Profile reviews, résumé drafts and a script coach for video intros on the OpenAI API.</span></div>
-            </li>
-            <li class="rv" style="--i:3">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></svg>
-              <div><b>Jobs, search and events</b><span>Filtered search, event sign-up and an Add to calendar handoff to Google Calendar or Teams.</span></div>
-            </li>
-            <li class="rv" style="--i:4">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14v-3M11 14V8M15 14v-5M8 21h8"/></svg>
-              <div><b>Dashboards for teams</b><span>Company views with metrics and user management, laid out for iPad as well as iPhone.</span></div>
-            </li>
-            <li class="rv" style="--i:5">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-              <div><b>Production basics</b><span>Google sign-in, crash reporting with Sentry and a clean networking layer with Moya and Combine.</span></div>
-            </li>
-          </ul>
+      <div class="can">
+        <h3 class="rv">What I build</h3>
+        <ul class="caps" id="caps"></ul>
+      </div>
+
+      <div class="pay rv">
+        <div>
+          <h3>Payments I've integrated</h3>
+          <p>From Nepali wallets and bank transfers to international cards: SDKs, QR flows, web checkouts and direct-debit mandates.</p>
         </div>
+        <ul class="gateways" id="gateways"></ul>
       </div>
     </div>
   </section>
@@ -209,7 +278,7 @@
       <div class="rv">
         <h2 id="about-h">About me</h2>
         <p>I'm a mobile developer from Nepal. I started as an iOS developer, building several iPhone and iPad apps in Swift with SwiftUI and UIKit.</p>
-        <p>Today most of my days go into Flutter, where I've built a podcast player with background audio and offline downloads, and a waiter app that runs a restaurant floor. When a project needs it, I step outside the app: Mac utilities in SwiftUI, a job search site in Next.js, or a Python pipeline that keeps stock market data clean.</p>
+        <p>Today most of my days go into Flutter at ZumRides, building the rider and staff apps for a bike-sharing service, with payments through eSewa, Fonepay, Khalti, connectIPS and more. On my own time I've built a podcast player, a waiter app for restaurants, Mac utilities in SwiftUI, a job search site in Next.js and a Python pipeline for stock market data.</p>
         <ol class="path" aria-label="How my work has grown">
           <li><b>iOS</b><span>Swift, SwiftUI, UIKit</span></li>
           <li><b>Flutter</b><span>iOS and Android from one codebase</span></li>
@@ -315,6 +384,6 @@
   <form method="dialog"><button class="close" aria-label="Close">×</button></form>
 </dialog>
 
-<script src="script.js"></script>
+<script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,136 @@
+// Projects shown in the Work grid.
+// kind: ios | flutter | desktop | web | data (matches the filter chips)
+// art: which small animated drawing the card uses (see ui/art.js)
+// dot: colour used for this project in the Skills section
+
+export const PROJECTS = [
+  {
+    id: 'vocalume', name: 'VocaLume', kind: 'flutter', label: 'iOS and Android', art: 'audio',
+    color: 'linear-gradient(135deg,#ff5a73,#d1123a 45%,#6a0f3a)', dot: '#d1123a',
+    line: 'A podcast app with an in-app player, background audio, offline downloads and AI episode summaries.',
+    status: 'Flutter · in active development',
+    points: [
+      'Browse trending shows and search the Podcast Index catalogue',
+      'Mini player, lock-screen controls and background playback with just_audio and audio_service',
+      'Offline episode downloads and listening progress kept on device with Drift',
+      'AI "For you" picks and episode TL;DRs from Groq, called through a Supabase proxy so the key never ships in the app',
+      'Supabase auth with cloud sync, plus a guest mode with on-device listening stats'
+    ],
+    stack: ['Flutter', 'Dart', 'Riverpod', 'go_router', 'Drift', 'Supabase', 'Groq'],
+    links: [{ text: 'View on GitHub', href: 'https://github.com/kabindraa17/vocal_lume' }]
+  },
+  {
+    id: 'orderup', name: 'Order Up', kind: 'flutter', label: 'Phone and tablet', art: 'tables',
+    color: 'linear-gradient(135deg,#15181f,#3a4256)', dot: '#3a4256',
+    line: 'A waiter app that runs the restaurant floor: tables, tickets and the kitchen pass, in one dark theme.',
+    status: 'Flutter · build 1.0.0 on the Play Store internal test track',
+    points: [
+      'Live floor view by area, with table search and status',
+      'Seat a table, build the order ticket and fire rounds to the kitchen, each sent with an Idempotency-Key',
+      'Serve dishes one at a time or a whole round; the kitchen display shows the oldest ticket first',
+      'API contract and order maths kept in separate packages so a future owner mode can reuse them',
+      'Sentry crash reporting, a version gate with Play in-app updates, and CI that runs format, codegen, analyze and three test suites'
+    ],
+    stack: ['Flutter', 'Riverpod', 'Freezed', 'OpenAPI', 'Sentry', 'CI'],
+    links: []
+  },
+  {
+    id: 'maccare', name: 'MacCare', kind: 'desktop', label: 'macOS', art: 'disk',
+    color: 'linear-gradient(135deg,#0b3a91,#2f6be0)', dot: '#2457c5',
+    line: 'A native storage analyser that shows what is filling your Mac and helps you recover space safely.',
+    status: 'Swift 6 and SwiftUI · all six planned phases done',
+    points: [
+      'Dashboard, folder scanner with progress and cancellation, and a file browser with Quick Look and Finder integration',
+      'Large and old file finder and folder size visualisation',
+      'Duplicate detection by SHA-256, junk cleaner and developer cache cleanup',
+      'Cleanup only moves items to the Trash; the one permanent delete always asks first and names what it removes',
+      'No account, no telemetry and no network access: all analysis stays on the Mac'
+    ],
+    stack: ['Swift 6', 'SwiftUI', 'macOS', 'XCTest'],
+    links: []
+  },
+  {
+    id: 'history', name: 'Daily History Digest', kind: 'ios', label: 'iPhone, Mac and Vision Pro', art: 'day',
+    color: 'linear-gradient(135deg,#c8914f,#7a4a1c)', dot: '#a8692c',
+    line: 'An "On this day" app that pulls historical events from Wikipedia into a parchment-themed archive.',
+    status: 'SwiftUI · Clean Architecture',
+    points: [
+      'Fetches the day\'s events from the Wikipedia REST API through reactive Combine streams',
+      'Caches events and favourites with Core Data',
+      'Built layer by layer: the domain defines the contracts, the data layer implements them, and the UI only talks to use cases',
+      'One SwiftUI codebase for iPhone, Mac and Apple Vision Pro'
+    ],
+    stack: ['SwiftUI', 'Combine', 'Core Data', 'Clean Architecture'],
+    links: []
+  },
+  {
+    id: 'cache', name: 'Cache', kind: 'desktop', label: 'macOS menu bar', art: 'clip',
+    color: 'linear-gradient(135deg,#232733,#0b3a91)', dot: '#232733',
+    line: 'A free menu bar clipboard manager that keeps your last 100 copies and pastes any of them with a hotkey.',
+    status: 'SwiftUI and SwiftData · free, no paid tiers',
+    points: [
+      '⌘⇧V opens searchable history at the cursor; ⌘⌥V opens pinned items',
+      'Handles text, images, HTML, RTF, files, URLs and code, with language detection for snippets',
+      'Pinned items never expire; per-item hotkeys and number keys 1 to 9 paste instantly',
+      'Drag and drop into other apps, launch at login and excluded apps',
+      'Local-only SwiftData storage: no accounts, analytics or network calls'
+    ],
+    stack: ['Swift', 'SwiftUI', 'SwiftData', 'macOS'],
+    links: []
+  },
+  {
+    id: 'platzi', name: 'Platzi Store', kind: 'ios', label: 'iPhone and Mac', art: 'store',
+    color: 'linear-gradient(135deg,#123a5c,#0e6f86)', dot: '#0e6f86',
+    line: 'A SwiftUI shop app I built to practise Clean Architecture with MVVM, coordinators and dependency injection.',
+    status: 'SwiftUI · architecture practice',
+    points: [
+      'The domain layer says what the app needs through protocols; the data layer implements them against the Platzi Fake Store API',
+      'MVVM-C: coordinators own navigation and an assembler wires up each screen',
+      'Constructor injection for every view model and use case, so each one can be tested with a mock repository',
+      'async/await networking with URLSession, and DTOs mapped to domain entities'
+    ],
+    stack: ['SwiftUI', 'async/await', 'MVVM-C', 'Clean Architecture'],
+    links: []
+  },
+  {
+    id: 'waypoint', name: 'Waypoint', kind: 'web', label: 'Web', art: 'map',
+    color: 'linear-gradient(135deg,#0e6f86,#0b3a91)', dot: '#0e6f86',
+    line: 'A job search site for iOS, Flutter, React Native, Android and Kotlin roles across a dozen regions and remote teams.',
+    status: 'Next.js · runs locally',
+    points: [
+      'Covers the US, Canada, the UK, Europe, the Gulf, South and Southeast Asia, Australia, New Zealand, Korea, Japan and remote',
+      'Pulls live listings from public feeds such as Himalayas, Jobicy and Remotive',
+      'Results cached for 20 minutes to stay fast and polite to the sources'
+    ],
+    stack: ['Next.js 15', 'React 19', 'TypeScript'],
+    links: []
+  },
+  {
+    id: 'rewriting', name: 'Rewriting Studio', kind: 'web', label: 'Web', art: 'text',
+    color: 'linear-gradient(135deg,#4a2177,#b0123f)', dot: '#7a1a6a',
+    line: 'Rewrites text for clarity and flow while keeping its meaning, facts and numbers intact.',
+    status: 'Next.js 16 · Claude API',
+    points: [
+      'Mini and Pro tiers; Pro adds a fact check and a repair pass',
+      'Original and rewrite side by side, with a compare view that highlights changes word by word',
+      'Warns when a rewrite drops a number, quotation, link, citation, list item or paragraph',
+      'Model calls run only on the server behind a provider-neutral interface; keys never reach the browser'
+    ],
+    stack: ['Next.js 16', 'TypeScript', 'Tailwind CSS 4', 'Claude API', 'Vitest'],
+    links: []
+  },
+  {
+    id: 'nepse', name: 'nepse-data', kind: 'data', label: 'Data pipeline', art: 'chart',
+    color: 'linear-gradient(135deg,#6a0f3a,#0b3a91)', dot: '#6a0f3a',
+    line: 'Collects, validates and stores daily Nepal Stock Exchange prices and volume in PostgreSQL.',
+    status: 'Python · PostgreSQL',
+    points: [
+      'Four clear stages: collectors fetch bytes, parsers type them, validators apply rules, the database upserts',
+      'Sources evaluated before any collector was written',
+      'Deliberately has no models or signals: analysis projects read the database as an upstream dependency',
+      'Schema migrations with Alembic, local stack with Docker Compose, managed with uv'
+    ],
+    stack: ['Python', 'PostgreSQL', 'Alembic', 'Docker', 'uv'],
+    links: []
+  }
+];
