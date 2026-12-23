@@ -133,7 +133,25 @@ export const PROJECTS = [
     ],
     stack: ['HTML5 Canvas', 'JavaScript', 'Web Audio API', 'CSS'],
     links: [
-      { text: 'Play game', href: 'https://kabindraa17.github.io/games/' },
+      { text: 'Play game', href: 'https://kabindraa17.github.io/games/color-switch/' },
+      { text: 'View on GitHub', href: 'https://github.com/kabindraa17/games' }
+    ]
+  },
+  {
+    id: 'shadeodd', name: 'Shade Odd-One-Out', kind: 'web', label: 'Web game', art: 'shade',
+    color: 'linear-gradient(135deg,#121218,#1d2e3a 55%,#143836)', dot: '#2ec4b6',
+    line: 'A Kuku Kube-style HSL color-perception game: find the one subtly shifted tile as the grid scales from 2×2 to 8×8.',
+    status: 'HTML5 · HSL color math · Web Audio · zero external assets',
+    points: [
+      'Classic 60-second mode with shrinking timer bar and −3s wrong-tap penalty, plus a Sudden Death one-mistake mode',
+      'HSL shade generator with smooth lightness-delta decay from 18% down to 2.4% and safe clamping between 15% and 88%',
+      'End-of-round reveal highlights the missed tile before showing Vision Rank (Mole to Robot Eye), accuracy and best streak',
+      'Procedural marimba/sine Web Audio feedback with streak pitch scaling, final-5s ticks and a mute toggle',
+      'Lives in the standalone Mini Arcade repo alongside Color Switch with localStorage best scores per mode'
+    ],
+    stack: ['JavaScript', 'CSS Grid', 'HSL Color', 'Web Audio API'],
+    links: [
+      { text: 'Play game', href: 'https://kabindraa17.github.io/games/shade-odd-one-out/' },
       { text: 'View on GitHub', href: 'https://github.com/kabindraa17/games' }
     ]
   },

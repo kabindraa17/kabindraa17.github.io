@@ -156,6 +156,12 @@
 .m-game .g-ring { fill: none; stroke-width: 10; stroke-linecap: butt; transform-box: fill-box; transform-origin: center; animation: spin 4.2s linear infinite; animation-play-state: var(--run) }
 .m-game .g-orb { fill: #00E5FF; filter: drop-shadow(0 0 6px #00E5FF); animation: bob 1.5s var(--ease) infinite; animation-play-state: var(--run) }
 
+/* mini: shade odd-one-out */
+.m-shade { display: grid; place-items: center }
+.m-shade .sg { width: 92px; height: 92px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 6px; border-radius: 14px; background: rgba(255,255,255,.08) }
+.m-shade i { border-radius: 6px; background: hsl(172, 62%, 44%) }
+.m-shade i.odd { background: hsl(172, 62%, 64%); box-shadow: 0 0 0 2px rgba(255,255,255,.55); animation: pop 1.8s var(--ease) infinite; animation-play-state: var(--run) }
+
 /* Project dialog */
 dialog {
   width: min(660px, calc(100% - 32px)); max-height: calc(100% - 48px);
