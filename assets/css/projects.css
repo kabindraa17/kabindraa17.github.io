@@ -162,6 +162,21 @@
 .m-shade i { border-radius: 6px; background: hsl(172, 62%, 44%) }
 .m-shade i.odd { background: hsl(172, 62%, 64%); box-shadow: 0 0 0 2px rgba(255,255,255,.55); animation: pop 1.8s var(--ease) infinite; animation-play-state: var(--run) }
 
+/* mini: cipher shift */
+.m-cipher { display: grid; place-items: center }
+.m-cipher .crow { display: flex; gap: 7px }
+.m-cipher i {
+  width: 34px; height: 34px; border-radius: 8px;
+  font: 800 15px/1 ui-monospace, SFMono-Regular, Menlo, monospace; font-style: normal;
+  display: grid; place-items: center;
+  animation: bob 2.2s var(--ease) infinite; animation-delay: calc(var(--i) * .16s);
+  animation-play-state: var(--run);
+}
+.m-cipher .c0 { background: #3B82F6; color: #fff }
+.m-cipher .c1 { background: #F59E0B; color: #1f1203 }
+.m-cipher .c2 { background: #F43F5E; color: #fff }
+.m-cipher .c3 { background: #10B981; color: #042219; box-shadow: 0 0 12px rgba(16,185,129,.5) }
+
 /* Project dialog */
 dialog {
   width: min(660px, calc(100% - 32px)); max-height: calc(100% - 48px);

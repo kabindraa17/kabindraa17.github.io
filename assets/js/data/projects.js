@@ -156,6 +156,24 @@ export const PROJECTS = [
     ]
   },
   {
+    id: 'ciphershift', name: 'Cipher Shift', kind: 'web', label: 'Web game', art: 'cipher',
+    color: 'linear-gradient(135deg,#0b0f19,#14233d 55%,#0b3b34)', dot: '#10b981',
+    line: 'A daily 5-letter word puzzle where every tile shows alphabetical temperature (Cold to Exact) and directional shift clues.',
+    status: 'HTML5 · Daily seeded PRNG · Web Audio · zero external assets',
+    points: [
+      'Alphabetical distance grading (Cold 7+, Warm 3–6, Hot 1–2, Exact 0) paired with optional ▲ / ▼ direction arrows',
+      'Date-seeded Daily mode so every player solves the same word each day, plus an instant Endless Practice mode',
+      'Built-in 2,000+ curated 5-letter English word bank with optional relaxed validation toggle',
+      'Sequential 120ms staggered tile flips, thermal keyboard color tracking, procedural Web Audio feedback and streak persistence',
+      'Spoiler-free Share Results button copies a clean 🟦🟧🟥🟩 emoji grid to the clipboard'
+    ],
+    stack: ['JavaScript', 'CSS', 'Seeded PRNG', 'Web Audio API'],
+    links: [
+      { text: 'Play game', href: 'https://kabindraa17.github.io/games/cipher-shift/' },
+      { text: 'View on GitHub', href: 'https://github.com/kabindraa17/games' }
+    ]
+  },
+  {
     id: 'nepse', name: 'nepse-data', kind: 'data', label: 'Data pipeline', art: 'chart',
     color: 'linear-gradient(135deg,#6a0f3a,#0b3a91)', dot: '#6a0f3a',
     line: 'Collects, validates and stores daily Nepal Stock Exchange prices and volume in PostgreSQL.',
