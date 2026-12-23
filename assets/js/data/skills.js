@@ -47,6 +47,7 @@ export const SKILLS = [
       ['Next.js and React', ['waypoint', 'rewriting']],
       ['TypeScript', ['waypoint', 'rewriting']],
       ['Tailwind CSS and Vitest', ['rewriting']],
+      ['HTML5 Canvas and Web Audio', ['colorswitch']],
       ['AI APIs: OpenAI, Claude, Groq', ['ios', 'rewriting', 'vocalume']]
     ]
   }

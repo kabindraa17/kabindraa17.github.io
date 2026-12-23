@@ -11,7 +11,8 @@ const ICONS = {
   video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
   day: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
   clip: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
-  store: '<path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>'
+  store: '<path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
+  game: '<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".8" fill="currentColor"/>'
 };
 
 const today = new Date();
@@ -53,7 +54,18 @@ const MINI = {
     });
     const line = v.map((c, i) => `${i * w + w / 2},${y(c) - 10}`).join(' ');
     return `<div class="mini m-chart"><svg viewBox="0 0 200 80" preserveAspectRatio="none">${out}<polyline class="trend" points="${line}"/></svg></div>`;
-  }
+  },
+  game: () => `<div class="mini m-game">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <g class="g-ring">
+          <path d="M50 12 A38 38 0 0 1 88 50" stroke="#00E5FF"/>
+          <path d="M88 50 A38 38 0 0 1 50 88" stroke="#FF007F"/>
+          <path d="M50 88 A38 38 0 0 1 12 50" stroke="#FFC400"/>
+          <path d="M12 50 A38 38 0 0 1 50 12" stroke="#9D4EDD"/>
+        </g>
+        <circle class="g-orb" cx="50" cy="54" r="9"/>
+      </svg>
+    </div>`
 };
 
 // The coloured top of a card. live: animate without hover (used in the dialog).

@@ -150,6 +150,12 @@
 .m-shop span:last-child { width: 50%; background: #fff }
 .m-shop .bag { position: absolute; right: -6px; top: -8px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--text); background: #ff5a73; color: #fff; animation: pop 2.4s var(--ease) infinite; animation-play-state: var(--run) }
 
+/* mini: color switch game */
+.m-game { display: grid; place-items: center }
+.m-game svg { height: 100%; width: auto; overflow: visible }
+.m-game .g-ring { fill: none; stroke-width: 10; stroke-linecap: butt; transform-box: fill-box; transform-origin: center; animation: spin 4.2s linear infinite; animation-play-state: var(--run) }
+.m-game .g-orb { fill: #00E5FF; filter: drop-shadow(0 0 6px #00E5FF); animation: bob 1.5s var(--ease) infinite; animation-play-state: var(--run) }
+
 /* Project dialog */
 dialog {
   width: min(660px, calc(100% - 32px)); max-height: calc(100% - 48px);

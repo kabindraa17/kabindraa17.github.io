@@ -120,6 +120,24 @@ export const PROJECTS = [
     links: []
   },
   {
+    id: 'colorswitch', name: 'Color Switch', kind: 'web', label: 'Web game', art: 'game',
+    color: 'linear-gradient(135deg,#0f0f1a,#241748 52%,#0c3659)', dot: '#9d4edd',
+    line: 'A neon single-screen arcade game: bounce through spinning rings, sliding bars and cross gates matching your orb\'s color.',
+    status: 'HTML5 Canvas · vanilla ES modules · zero external assets',
+    points: [
+      'Four procedural obstacle patterns: rotating rings, opposite-spinning double concentric rings, sliding horizontal bars and off-center cross gates',
+      'Angular, capsule and bounding-box collision detection with edge forgiveness so near-misses feel fair',
+      'Color switcher pickups guaranteed to choose a color present on the upcoming gate, plus bonus center stars',
+      'Smooth one-way vertical camera, particle shatter bursts, screen shake and procedural Web Audio sound effects with mute toggle',
+      'Separate GitHub Pages project with localStorage high-score tracking and mobile-first portrait layout'
+    ],
+    stack: ['HTML5 Canvas', 'JavaScript', 'Web Audio API', 'CSS'],
+    links: [
+      { text: 'Play game', href: 'https://kabindraa17.github.io/games/' },
+      { text: 'View on GitHub', href: 'https://github.com/kabindraa17/games' }
+    ]
+  },
+  {
     id: 'nepse', name: 'nepse-data', kind: 'data', label: 'Data pipeline', art: 'chart',
     color: 'linear-gradient(135deg,#6a0f3a,#0b3a91)', dot: '#6a0f3a',
     line: 'Collects, validates and stores daily Nepal Stock Exchange prices and volume in PostgreSQL.',
