@@ -9,8 +9,9 @@ export const CONTACT = {
 // Words typed after "I make" in the hero.
 export const ROLES = [
   'iPhone and iPad apps',
+  'macOS apps',
   'Flutter apps',
-  'native Android features',
+  'native Android apps',
   'ride and fleet apps',
   'payment flows',
   'macOS utilities',
