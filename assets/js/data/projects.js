@@ -174,6 +174,24 @@ export const PROJECTS = [
     ]
   },
   {
+    id: 'relaygrid', name: 'Relay Grid', kind: 'web', label: 'Web game', art: 'relay',
+    color: 'linear-gradient(135deg,#0d1017,#102a2e 55%,#1a2236)', dot: '#14b8a6',
+    line: 'A daily chained 5-letter word puzzle across 18 categories where every row locks onto the previous guess\'s final letter.',
+    status: 'React 19 · TypeScript · Tailwind CSS 4 · standalone repo',
+    points: [
+      'Relay Lock chains Column 5 of Row N into Column 1 of Row N+1 with an animated SVG step-connector, padlock badge and 1× Chain Break',
+      '18 themed categories (from Animals and Science to Tech and Mythology) with independent Mulberry32 daily puzzles and mid-game persistence',
+      'Shared 2,596-word global dictionary with dead-end safety checks so guesses can steer chains across any starting letter',
+      'Toggleable Hard Mode (1.5× score, zero Chain Breaks, strict hint reuse with Column 1 Relay precedence) and Colorblind high-contrast palette',
+      'Procedural Web Audio clicks, marimba flips and lock snaps, Framer Motion modals, per-category stats and spoiler-free emoji sharing'
+    ],
+    stack: ['React 19', 'TypeScript', 'Tailwind CSS 4', 'Vite', 'Web Audio API'],
+    links: [
+      { text: 'Play game', href: 'https://kabindraa17.github.io/relay-grid/' },
+      { text: 'View on GitHub', href: 'https://github.com/kabindraa17/relay-grid' }
+    ]
+  },
+  {
     id: 'nepse', name: 'nepse-data', kind: 'data', label: 'Data pipeline', art: 'chart',
     color: 'linear-gradient(135deg,#6a0f3a,#0b3a91)', dot: '#6a0f3a',
     line: 'Collects, validates and stores daily Nepal Stock Exchange prices and volume in PostgreSQL.',

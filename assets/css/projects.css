@@ -177,6 +177,19 @@
 .m-cipher .c2 { background: #F43F5E; color: #fff }
 .m-cipher .c3 { background: #10B981; color: #042219; box-shadow: 0 0 12px rgba(16,185,129,.5) }
 
+/* mini: relay grid */
+.m-relay { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px }
+.m-relay .rrow { display: flex; gap: 5px }
+.m-relay i {
+  width: 26px; height: 26px; border-radius: 6px;
+  font: 800 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; font-style: normal;
+  display: grid; place-items: center;
+}
+.m-relay .ra { background: rgba(255,255,255,.14); color: rgba(255,255,255,.85) }
+.m-relay .rp { background: #F59E0B; color: #1f1203 }
+.m-relay .rc { background: #14B8A6; color: #042219; box-shadow: 0 0 10px rgba(20,184,166,.45) }
+.m-relay .rlink { width: 150px; height: 18px; fill: none; stroke: #14B8A6; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 200; animation: draw 2.8s var(--ease) -1.2s infinite; animation-play-state: var(--run) }
+
 /* Project dialog */
 dialog {
   width: min(660px, calc(100% - 32px)); max-height: calc(100% - 48px);

@@ -14,7 +14,8 @@ const ICONS = {
   store: '<path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
   game: '<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".8" fill="currentColor"/>',
   shade: '<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8" fill="currentColor"/>',
-  cipher: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.2" fill="currentColor"/>'
+  cipher: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.2" fill="currentColor"/>',
+  relay: '<path d="M10 13a5 5 0 0 0 7.1 0l2.1-2.1a5 5 0 0 0-7.1-7.1L10.8 5"/><path d="M14 11a5 5 0 0 0-7.1 0L4.8 13.1a5 5 0 0 0 7.1 7.1l1.3-1.3"/>'
 };
 
 const today = new Date();
@@ -78,6 +79,15 @@ const MINI = {
         <i class="c2" style="--i:2">I</i>
         <i class="c3" style="--i:3">F</i>
         <i class="c3" style="--i:4">T</i>
+      </div>
+    </div>`,
+  relay: () => `<div class="mini m-relay">
+      <div class="rrow">
+        <i class="ra">C</i><i class="ra">R</i><i class="ra">A</i><i class="ra">N</i><i class="rp">E</i>
+      </div>
+      <svg class="rlink" viewBox="0 0 150 18" aria-hidden="true"><path d="M136 1 V9 H14 V17"/></svg>
+      <div class="rrow">
+        <i class="rc">E</i><i class="ra">A</i><i class="rc">G</i><i class="rc">L</i><i class="rc">E</i>
       </div>
     </div>`
 };
