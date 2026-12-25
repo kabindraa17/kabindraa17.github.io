@@ -158,14 +158,14 @@ export const PROJECTS = [
   {
     id: 'ciphershift', name: 'Cipher Shift', kind: 'web', label: 'Web game', art: 'cipher',
     color: 'linear-gradient(135deg,#0b0f19,#14233d 55%,#0b3b34)', dot: '#10b981',
-    line: 'A daily 5-letter word puzzle where every tile shows alphabetical temperature (Cold to Exact) and directional shift clues.',
-    status: 'HTML5 · Daily seeded PRNG · Web Audio · zero external assets',
+    line: 'A daily and Free Play 5-letter word puzzle across 18 categories where every tile shows alphabetical temperature (Cold to Exact) and ← / → shift clues.',
+    status: 'HTML5 · 18 Categories · Daily seeded PRNG · Web Audio · zero external assets',
     points: [
-      'Alphabetical distance grading (Cold 7+, Warm 3–6, Hot 1–2, Exact 0) paired with optional ← / → direction arrows',
-      'Date-seeded Daily mode so every player solves the same word each day, plus an instant Endless Practice mode',
-      'Built-in 2,000+ curated 5-letter English word bank with optional relaxed validation toggle',
-      'Sequential 120ms staggered tile flips, thermal keyboard color tracking, procedural Web Audio feedback and streak persistence',
-      'Spoiler-free Share Results button copies a clean 🟦🟧🟥🟩 emoji grid to the clipboard'
+      'Alphabetical distance grading (Cold 7+, Warm 3–6, Hot 1–2, Exact 0) paired with optional ← / → direction arrows and a live A–Z Column Radar',
+      '18 searchable themed categories (Daily Mix, Animals, Food, Science, Tech, History and more) with independent per-category Daily puzzles and completion badges',
+      'Unlimited Free Play mode with instant word dealing across any category, plus a 6-try Guided Tutorial walkthrough',
+      'Built-in 2,300+ curated 5-letter English word bank with optional relaxed validation toggle',
+      'Sequential 120ms staggered tile flips, procedural Web Audio feedback, local progress persistence and spoiler-free 🟦🟧🟥🟩 emoji sharing'
     ],
     stack: ['JavaScript', 'CSS', 'Seeded PRNG', 'Web Audio API'],
     links: [
