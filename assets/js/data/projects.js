@@ -122,11 +122,11 @@ export const PROJECTS = [
   {
     id: 'orbitsling', name: 'Orbit Sling', kind: 'web', label: 'Web game', art: 'orbit',
     color: 'linear-gradient(135deg,#0c122c,#1b2350 55%,#4a2a4a)', dot: '#c8503c',
-    line: 'A gravity slingshot game with 20 levels: fling a probe past planets, black holes and wormholes to reach the gate.',
+    line: 'A gravity slingshot game with 20 levels: launch a probe, ride the planets, and burn limited fuel in slow motion to thread the mines.',
     status: 'HTML5 Canvas · 20 levels · zero external assets',
     points: [
-      'Drag back to aim with a live preview; your last flight stays on screen so the next one can be corrected',
-      'New ideas arrive level by level: rock walls, repelling stars, black holes, moving planets and wormholes',
+      'Drag back to aim with a live preview, then steer in flight: thrusters slow time but fuel runs out fast',
+      'New ideas arrive level by level: rock walls, repelling stars, black holes, moving planets, wormholes and mines that circle the gems',
       'Deterministic fixed-timestep physics, so the same aim always gives the same flight',
       'Every level was checked by simulating thousands of launches to confirm all three gems can be collected in one flight',
       'Plays with touch, mouse or keyboard, with stars and unlocked levels saved on the device'
@@ -140,12 +140,13 @@ export const PROJECTS = [
   {
     id: 'frostglide', name: 'Frost Glide', kind: 'web', label: 'Web game', art: 'frost',
     color: 'linear-gradient(135deg,#17638a,#2b86b5 55%,#5fb4d3)', dot: '#2b86b5',
-    line: 'An ice-sliding puzzle with 30 levels: push a penguin, plan where it stops, grab every fish and reach the hole within par.',
+    line: 'An ice-sliding puzzle with 30 levels: a penguin that can\'t stop, blocks to shove into bridges, and cracked ice that only holds once.',
     status: 'HTML5 Canvas · 30 levels · zero external assets',
     points: [
-      'Rocks, grippy snow, open water, currents and tunnels, each introduced in its own set of levels',
+      'Ice blocks slide when hit and fill water to make bridges; cracked ice melts behind you, so the order of moves matters',
+      'Snow, currents and tunnels join in later sets of levels',
       'A breadth-first solver sets the par for every level and works out the hint from wherever you are',
-      'Levels were generated and scored by the same solver, and none of them has a dead end',
+      'Levels were generated and scored by the same solver, favouring boards that need their blocks to be finished',
       'Unlimited undo, swipe, tap and keyboard controls, and star ratings against par'
     ],
     stack: ['HTML5 Canvas', 'JavaScript', 'BFS solver', 'Web Audio API'],
@@ -157,14 +158,14 @@ export const PROJECTS = [
   {
     id: 'neonbreaker', name: 'Neon Breaker', kind: 'web', label: 'Web game', art: 'breaker',
     color: 'linear-gradient(135deg,#170f2b,#3a2168 55%,#7a2a5e)', dot: '#ff5d8f',
-    line: 'A brick breaker with 20 levels, moving walls, chain explosions, five power-ups and two boss fights.',
+    line: 'Breakout meets a survival roguelite: 20 levels of descending critters, upgrades that stack mid-fight, and four boss fights.',
     status: 'HTML5 Canvas · 20 levels · zero external assets',
     points: [
-      'Five power-ups: wide paddle, extra balls, laser, slow ball and a bottom shield',
-      'Two bosses that track the paddle, fire bolts that shrink it, and speed up at half health',
-      'Rules live in a DOM-free engine, so a bot could play every level repeatedly to check it can be beaten and tune its length',
-      'Break sounds climb a scale as a streak builds, all generated with Web Audio',
-      'Pauses itself when you switch away; stars and unlocked levels are saved on the device'
+      'Collect shards to choose from 13 stacking upgrades, including chain lightning, turrets, orbiting sparks and extra balls',
+      'Nine critter types with their own behaviour, from runners and healers to bombs that set off chains',
+      'Kills charge Overdrive, which sends the balls straight through everything for a few seconds',
+      'Rules live in a DOM-free engine, so a bot could play every level repeatedly to tune the difficulty',
+      'A step-sequenced Web Audio soundtrack that adds layers as the combo grows'
     ],
     stack: ['HTML5 Canvas', 'JavaScript', 'Web Audio API', 'CSS'],
     links: [
