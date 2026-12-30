@@ -28,6 +28,9 @@
 @keyframes strike { 0%, 10% { transform: scaleX(0) } 40%, 100% { transform: scaleX(1) } }
 @keyframes write { 0%, 35% { background-size: 0 100%, auto } 75%, 100% { background-size: 100% 100%, auto } }
 @keyframes draw { 0% { stroke-dashoffset: 400 } 60%, 100% { stroke-dashoffset: 0 } }
+@keyframes fly { 0% { stroke-dashoffset: 100 } 70%, 100% { stroke-dashoffset: 0 } }
+@keyframes glide { 0% { transform: translateX(-20px) } 65%, 100% { transform: translateX(60px) } }
+@keyframes rally { 0%, 100% { transform: none } 50% { transform: translateY(28px) } }
 @keyframes check { to { stroke-dashoffset: 0 } }
 @keyframes dlg-in { from { opacity: 0; transform: translateY(24px) scale(.96) } }
 @keyframes fade { from { opacity: 0; transform: translateX(var(--dx, 0px)) } }

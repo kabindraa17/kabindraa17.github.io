@@ -14,7 +14,10 @@ const ICONS = {
   store: '<path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
   game: '<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".8" fill="currentColor"/>',
   shade: '<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8" fill="currentColor"/>',
-  cipher: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.2" fill="currentColor"/>'
+  cipher: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.2" fill="currentColor"/>',
+  orbit: '<circle cx="12" cy="12" r="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/>',
+  frost: '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/>',
+  breaker: '<rect x="3" y="4" width="8" height="4" rx="1"/><rect x="13" y="4" width="8" height="4" rx="1"/><path d="M7 20h10"/><circle cx="13" cy="13" r="1.8" fill="currentColor"/>'
 };
 
 const today = new Date();
@@ -79,6 +82,34 @@ const MINI = {
         <i class="c3" style="--i:3">F</i>
         <i class="c3" style="--i:4">T</i>
       </div>
+    </div>`,
+  orbit: () => `<div class="mini m-orbit">
+      <svg viewBox="0 0 200 80" aria-hidden="true">
+        <path class="o-path" d="M22 70C24 18 78 0 112 14s44 44 66 44" pathLength="100"/>
+        <circle cx="98" cy="50" r="17" fill="#e0704f"/>
+        <path d="M46 24l5 6-5 6-5-6zM134 20l5 6-5 6-5-6z" fill="#ffd65c"/>
+        <circle cx="180" cy="58" r="11" fill="none" stroke="#7df0c8" stroke-width="3" stroke-dasharray="6 4"/>
+      </svg>
+    </div>`,
+  frost: () => `<div class="mini m-frost">
+      <svg viewBox="0 0 200 80" aria-hidden="true">
+        <path d="M4 62h192" stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-linecap="round"/>
+        <g class="f-pen">
+          <path d="M18 40H4M16 50H-2" stroke="rgba(255,255,255,.7)" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="46" cy="46" rx="22" ry="13" fill="#16233f"/><ellipse cx="49" cy="51" rx="17" ry="8" fill="#fff"/>
+          <circle cx="66" cy="39" r="11" fill="#16233f"/><circle cx="69" cy="37" r="4" fill="#fff"/><circle cx="70" cy="37" r="2" fill="#16233f"/>
+          <path d="M76 38l11 4-11 4z" fill="#ff9a2e"/>
+        </g>
+        <g fill="#ff8a4c"><ellipse cx="172" cy="46" rx="10" ry="6"/><path d="M179 46l9-6v12z"/></g>
+      </svg>
+    </div>`,
+  breaker: () => `<div class="mini m-breaker">
+      <svg viewBox="0 0 200 80" aria-hidden="true">
+        ${['#ff5d8f', '#ff8a5c', '#ffc94d'].map((c, r) => range(5).filter(i => r < 2 || i !== 2).map(i =>
+          `<rect x="${31 + i * 28}" y="${2 + r * 12}" width="25" height="9" rx="3" fill="${c}"/>`).join('')).join('')}
+        <circle class="b-ball" cx="100" cy="38" r="4.5" fill="#fff4d6"/>
+        <rect x="78" y="71" width="44" height="7" rx="3.5" fill="#fff"/>
+      </svg>
     </div>`
 };
 

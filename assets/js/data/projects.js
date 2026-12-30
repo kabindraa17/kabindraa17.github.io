@@ -120,6 +120,59 @@ export const PROJECTS = [
     links: []
   },
   {
+    id: 'orbitsling', name: 'Orbit Sling', kind: 'web', label: 'Web game', art: 'orbit',
+    color: 'linear-gradient(135deg,#0c122c,#1b2350 55%,#4a2a4a)', dot: '#c8503c',
+    line: 'A gravity slingshot game with 20 levels: fling a probe past planets, black holes and wormholes to reach the gate.',
+    status: 'HTML5 Canvas · 20 levels · zero external assets',
+    points: [
+      'Drag back to aim with a live preview; your last flight stays on screen so the next one can be corrected',
+      'New ideas arrive level by level: rock walls, repelling stars, black holes, moving planets and wormholes',
+      'Deterministic fixed-timestep physics, so the same aim always gives the same flight',
+      'Every level was checked by simulating thousands of launches to confirm all three gems can be collected in one flight',
+      'Plays with touch, mouse or keyboard, with stars and unlocked levels saved on the device'
+    ],
+    stack: ['HTML5 Canvas', 'JavaScript', 'Physics', 'Web Audio API'],
+    links: [
+      { text: 'Play game', href: 'https://kabindraa17.github.io/games/orbit-sling/' },
+      { text: 'View on GitHub', href: 'https://github.com/kabindraa17/games' }
+    ]
+  },
+  {
+    id: 'frostglide', name: 'Frost Glide', kind: 'web', label: 'Web game', art: 'frost',
+    color: 'linear-gradient(135deg,#17638a,#2b86b5 55%,#5fb4d3)', dot: '#2b86b5',
+    line: 'An ice-sliding puzzle with 30 levels: push a penguin, plan where it stops, grab every fish and reach the hole within par.',
+    status: 'HTML5 Canvas · 30 levels · zero external assets',
+    points: [
+      'Rocks, grippy snow, open water, currents and tunnels, each introduced in its own set of levels',
+      'A breadth-first solver sets the par for every level and works out the hint from wherever you are',
+      'Levels were generated and scored by the same solver, and none of them has a dead end',
+      'Unlimited undo, swipe, tap and keyboard controls, and star ratings against par'
+    ],
+    stack: ['HTML5 Canvas', 'JavaScript', 'BFS solver', 'Web Audio API'],
+    links: [
+      { text: 'Play game', href: 'https://kabindraa17.github.io/games/frost-glide/' },
+      { text: 'View on GitHub', href: 'https://github.com/kabindraa17/games' }
+    ]
+  },
+  {
+    id: 'neonbreaker', name: 'Neon Breaker', kind: 'web', label: 'Web game', art: 'breaker',
+    color: 'linear-gradient(135deg,#170f2b,#3a2168 55%,#7a2a5e)', dot: '#ff5d8f',
+    line: 'A brick breaker with 20 levels, moving walls, chain explosions, five power-ups and two boss fights.',
+    status: 'HTML5 Canvas · 20 levels · zero external assets',
+    points: [
+      'Five power-ups: wide paddle, extra balls, laser, slow ball and a bottom shield',
+      'Two bosses that track the paddle, fire bolts that shrink it, and speed up at half health',
+      'Rules live in a DOM-free engine, so a bot could play every level repeatedly to check it can be beaten and tune its length',
+      'Break sounds climb a scale as a streak builds, all generated with Web Audio',
+      'Pauses itself when you switch away; stars and unlocked levels are saved on the device'
+    ],
+    stack: ['HTML5 Canvas', 'JavaScript', 'Web Audio API', 'CSS'],
+    links: [
+      { text: 'Play game', href: 'https://kabindraa17.github.io/games/neon-breaker/' },
+      { text: 'View on GitHub', href: 'https://github.com/kabindraa17/games' }
+    ]
+  },
+  {
     id: 'colorswitch', name: 'Color Switch', kind: 'web', label: 'Web game', art: 'game',
     color: 'linear-gradient(135deg,#0f0f1a,#241748 52%,#0c3659)', dot: '#9d4edd',
     line: 'A neon single-screen arcade game: bounce through spinning rings, sliding bars and cross gates matching your orb\'s color.',
